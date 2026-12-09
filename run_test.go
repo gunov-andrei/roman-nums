@@ -34,6 +34,16 @@ func TestRunToInt(t *testing.T) {
 	}
 }
 
+func TestRunTrimsPaddedInput(t *testing.T) {
+	out, err := runCapture(t, "  mcmxcix  ", "--to", "int")
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	if strings.TrimSpace(out) != "1999" {
+		t.Fatalf("output = %q", out)
+	}
+}
+
 func TestRunDefaultsToRoman(t *testing.T) {
 	out, err := runCapture(t, "42")
 	if err != nil {
